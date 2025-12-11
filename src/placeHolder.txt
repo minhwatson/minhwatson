@@ -1,0 +1,9 @@
+  // roller control
+        if (master.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) { // UP - Roller forward
+            roller.move(127); // run roller forward
+        } else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) { // DOWN - Roller backward
+            roller.move(-127); // run roller backward
+        } else { // no button pressed - stop roller
+            roller.move(0); // stop roller
+        }
+s

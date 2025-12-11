@@ -1,0 +1,39 @@
+void autonomous() {
+	chassis.setPose({0, 0, 0}); // reset the robot position to 0, 0, 0
+//
+    chassis.moveToPoint(0, 22.5, 1500, {.maxSpeed=80}, true);
+    //add command for intake and conveyor, maybe set async true
+    intake.move(127); // run intake forward asynchronously
+    conveyor_bot.move(127); // run conveyor forward asynchronously
+    pros::delay (2500); // wait for 2 seconds while intake and conveyor runs
+    intake.move(0); // stop intake
+    conveyor_bot.move(0); // stop conveyor
+    conveyor_top.move(0);
+    //
+    chassis.turnToHeading(90, 500, {}, false) ; //rotate to face 90 degrees
+    chassis.moveToPoint(29, 21.5, 1500, {.maxSpeed=80}, false);
+    chassis.swingToHeading(168, lemlib::DriveSide::RIGHT, 800, {}, true); // swing to face 160 degrees
+    intake_A.retract();
+    intake_B.retract();    
+    chassis.setPose(0,0,0);
+    //add command for pneumatics (async true)
+
+    chassis.moveToPoint(0, 20, 1000, {.maxSpeed=127}, true);
+    intake.move(127);
+    conveyor_top.move(127);
+    conveyor_bot.move(127);
+    pros::delay(3000);
+    intake.move(0);
+    conveyor_top.move(0);
+    conveyor_bot.move(0);
+
+    chassis.moveToPoint(-2, -16, 2000, {.forwards = false, .maxSpeed=80}, false);
+    chassis.turnToHeading(5, 500, {}, false) ; //rotate to face 0 degrees
+    conveyor_top.move(127);
+    conveyor_bot.move(127);
+    roller.move(127);
+    intake.move(127);
+    pros::delay(4000);
+
+    //add command for conveyor and roller (async false)
+}
